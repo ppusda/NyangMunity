@@ -1,0 +1,214 @@
+/* Variant B — Quiet Curator styles
+   사이드바 없음, max 1200, magazine 톤. */
+
+.vb-root {
+  position: absolute; inset: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-kr);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* ───── Top nav ───── */
+.vb-nav {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(10,10,11,0.85);
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+.vb-nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  padding: 0 32px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.vb-nav-left { display: flex; align-items: center; gap: 32px; }
+.vb-nav-links { display: flex; align-items: center; gap: 4px; }
+.vb-link {
+  font: 500 13.5px var(--font-kr);
+  color: var(--text-secondary);
+  padding: 6px 12px; border-radius: 6px;
+  text-decoration: none;
+}
+.vb-link:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+.vb-link.is-on { color: var(--text-primary); background: var(--accent-subtle); }
+
+.vb-nav-right { display: flex; align-items: center; gap: 10px; }
+.vb-search { width: 220px; }
+.vb-search .nm-input { height: 32px; padding-left: 32px; font-size: 13px; }
+.vb-search > i { left: 10px; }
+
+/* ───── Scroll container ───── */
+.vb-scroll { flex: 1; overflow-y: auto; }
+
+/* ───── Hero band ───── */
+.vb-hero-band {
+  padding: 56px 32px 36px;
+  border-bottom: 1px solid var(--border-subtle);
+  background:
+    radial-gradient(900px 280px at 80% 40%, var(--accent-faint), transparent 70%),
+    var(--bg-base);
+}
+.vb-hero-band-inner { max-width: 1200px; margin: 0 auto; }
+
+.vb-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 12px var(--font-kr);
+  color: var(--text-tertiary);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+.vb-eyebrow-dot {
+  width: 6px; height: 6px; border-radius: 9999px;
+  background: var(--accent-bright);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.vb-display {
+  font: 700 56px var(--font-kr);
+  line-height: 1.05; letter-spacing: -0.035em;
+  color: var(--text-primary);
+  margin: 0 0 18px;
+  text-wrap: pretty;
+}
+.vb-display-sub {
+  font: 400 15px var(--font-kr);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 540px;
+}
+
+/* ───── Section shell ───── */
+.vb-section {
+  max-width: 1200px; margin: 0 auto;
+  padding: 44px 32px 0;
+}
+.vb-section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 20px;
+}
+.vb-h2 {
+  font: 700 22px var(--font-kr);
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+.vb-h2-sub {
+  font: 400 13px var(--font-kr);
+  color: var(--text-tertiary);
+  margin: 4px 0 0;
+}
+.vb-link-sm {
+  font: 500 13px var(--font-kr);
+  color: var(--text-secondary);
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.vb-link-sm:hover { color: var(--accent-bright); }
+.vb-link-sm i { width: 14px; height: 14px; }
+
+/* ───── Featured ───── */
+.vb-featured {
+  display: grid; grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  height: 480px;
+}
+.vb-featured-hero { height: 100%; }
+.vb-featured-side {
+  display: grid; grid-template-rows: 1fr 1fr;
+  gap: 16px;
+}
+.vb-featured-small { width: 100%; height: 100%; }
+.vb-featured-side .vb-featured-small:nth-child(3) { display: none; }
+.vb-hero-bottom { padding: 22px 22px 18px; }
+.vb-hero-title {
+  font: 600 22px var(--font-kr); letter-spacing: -0.015em;
+  color: #F4F4F5;
+}
+
+/* ───── Recent ───── */
+.vb-recent-head { margin-bottom: 16px; }
+.vb-controls { display: flex; align-items: center; gap: 10px; }
+
+.vb-sort {
+  display: inline-flex; padding: 3px; gap: 2px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-2);
+}
+.vb-tab {
+  all: unset; padding: 5px 12px; border-radius: 6px;
+  font: 500 12.5px var(--font-kr); color: var(--text-secondary);
+  cursor: pointer;
+}
+.vb-tab.is-on { background: var(--accent-subtle); color: var(--accent-bright); }
+
+.vb-viewtoggle {
+  display: inline-flex; padding: 3px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-2);
+}
+.vb-view {
+  all: unset; cursor: pointer;
+  width: 28px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 5px; color: var(--text-tertiary);
+}
+.vb-view i { width: 15px; height: 15px; }
+.vb-view.is-on { background: var(--accent-subtle); color: var(--accent-bright); }
+
+.vb-chips {
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+  scrollbar-width: thin;
+}
+
+/* ───── Grid ───── */
+.vb-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.vb-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.vb-card-img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--bg-elevated);
+}
+.vb-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease-out); }
+.vb-card:hover img { transform: scale(1.03); }
+.vb-card-breed { position: absolute; top: 10px; left: 10px; }
+.vb-card-like { position: absolute; top: 10px; right: 10px; }
+
+.vb-card-foot {
+  padding: 12px 14px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+}
+.vb-card-author {
+  display: flex; align-items: center; gap: 10px;
+  min-width: 0;
+}
+.vb-card-avatar {
+  width: 28px; height: 28px; border-radius: 9999px;
+  background: linear-gradient(135deg, #4a4a62, #2a2a3a);
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 600 12px var(--font-kr); color: #F4F4F5;
+  flex-shrink: 0;
+}
+.vb-card-foot .cc-meta-title { color: var(--text-primary); }
+.vb-card-foot .cc-meta-sub { color: var(--text-tertiary); }
+.vb-card-stats { color: var(--text-secondary); flex-shrink: 0; }
+
+.vb-loadmore { display: flex; justify-content: center; padding: 36px 0 56px; }

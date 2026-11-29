@@ -1,0 +1,119 @@
+/* Community board — shared styles
+   Atoms only. Variant-specific styles live in board-v1.css / board-v2.css. */
+
+/* ───────── Avatar ───────── */
+.nm-avatar {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-kr);
+  font-weight: 600;
+  color: #F4F4F5;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06) inset;
+}
+
+/* ───────── Category chip ───────── */
+.nm-catchip {
+  display: inline-flex; align-items: center;
+  border-radius: 6px;
+  font-family: var(--font-kr);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nm-catchip--sm  { height: 22px; padding: 0 8px; font-size: 11.5px; }
+.nm-catchip--md  { height: 26px; padding: 0 10px; font-size: 12.5px; }
+.nm-catchip--lg  { height: 30px; padding: 0 12px; font-size: 13px; }
+
+/* ───────── Post meta row ───────── */
+.nm-postmeta {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 400 12px var(--font-kr);
+  color: var(--text-tertiary);
+  flex-wrap: wrap;
+}
+.nm-postmeta-author {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.nm-postmeta-dot { color: var(--text-tertiary); opacity: 0.6; }
+.nm-postmeta-mono { font-family: var(--font-en); }
+
+/* ───────── Stats row ───────── */
+.nm-poststats {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--font-en);
+  color: var(--text-tertiary);
+}
+.nm-poststats--sm { font-size: 12px; }
+.nm-poststats--md { font-size: 13px; }
+
+.nm-stat {
+  all: unset;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: default;
+  transition: color 140ms var(--ease-out), background 140ms;
+}
+.nm-stat svg {
+  width: 13px; height: 13px;
+  flex-shrink: 0;
+}
+button.nm-stat { cursor: pointer; }
+button.nm-stat:hover { background: rgba(255,255,255,0.04); color: var(--text-secondary); }
+.nm-stat.is-on {
+  color: var(--accent-bright);
+  background: var(--accent-subtle);
+}
+
+/* ───────── Image stack ───────── */
+.nm-imgstack {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.nm-imgstack-tile {
+  position: relative;
+  width: var(--s); height: var(--s);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  border: 2px solid var(--bg-base);
+  margin-left: -10px;
+  flex-shrink: 0;
+}
+.nm-imgstack-tile:first-child { margin-left: 0; }
+.nm-imgstack-tile img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.nm-imgstack-more {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,11,0.6);
+  color: #F4F4F5;
+  font: 600 12px var(--font-en);
+  backdrop-filter: blur(4px);
+}
+
+/* ───────── Pinned / hot indicator ───────── */
+.nm-pin {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  background: var(--accent-subtle);
+  color: var(--accent-bright);
+}
+.nm-pin svg { width: 11px; height: 11px; }
+
+.nm-hot {
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 600 10.5px var(--font-kr);
+  color: #FCA5A5;
+  letter-spacing: 0.04em;
+}
+.nm-hot::before {
+  content: ''; width: 5px; height: 5px; border-radius: 9999px;
+  background: #F87171; box-shadow: 0 0 8px rgba(248,113,113,0.6);
+}

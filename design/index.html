@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NyangMunity Gallery — v1.0 시안</title>
+
+  <link rel="stylesheet" href="nyang.css">
+  <link rel="stylesheet" href="gallery-a.css">
+  <link rel="stylesheet" href="gallery-b.css">
+  <link rel="stylesheet" href="gallery-c.css">
+  <link rel="stylesheet" href="gallery-a-plus.css">
+  <link rel="stylesheet" href="detail-shared.css">
+  <link rel="stylesheet" href="detail-d1.css">
+  <link rel="stylesheet" href="detail-d2.css">
+  <link rel="stylesheet" href="upload-modal.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <style>
+    /* Page-level chrome so the canvas reads as a designer's worksheet */
+    html, body { background: #0A0A0B; }
+    body { margin: 0; font-family: var(--font-kr); color: var(--text-primary); }
+
+    /* Make the design-canvas frame styles read as part of the dark theme */
+    .dc-page-head {
+      max-width: 1200px; margin: 0 auto; padding: 32px 40px 20px;
+      color: var(--text-primary);
+    }
+    .dc-page-head h1 {
+      font: 700 28px var(--font-kr); letter-spacing: -0.025em;
+      margin: 0 0 8px;
+    }
+    .dc-page-head p {
+      font: 400 14px var(--font-kr); color: var(--text-secondary);
+      margin: 0; line-height: 1.6;
+    }
+    .dc-page-head .dc-meta {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 14px;
+      font: 500 12px var(--font-kr); color: var(--text-tertiary);
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .dc-page-head .dc-meta-dot {
+      width: 6px; height: 6px; border-radius: 9999px;
+      background: var(--accent-bright);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* Artboard wrapper — black bezel-less */
+    .ab-frame {
+      position: relative;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Shared data + design canvas + variants -->
+  <script src="data.js"></script>
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="gallery-a.jsx"></script>
+  <script type="text/babel" src="gallery-b.jsx"></script>
+  <script type="text/babel" src="gallery-c.jsx"></script>
+  <script type="text/babel" src="gallery-a-plus.jsx"></script>
+  <script type="text/babel" src="detail-shared.jsx"></script>
+  <script type="text/babel" src="detail-d1.jsx"></script>
+  <script type="text/babel" src="detail-d2.jsx"></script>
+  <script type="text/babel" src="upload-modal.jsx"></script>
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="mobile.jsx"></script>
+
+  <script type="text/babel">
+    const { useEffect } = React;
+
+    function PageHead() {
+      return (
+        <div className="dc-page-head">
+          <div className="dc-meta">
+            <span className="dc-meta-dot"></span>
+            NyangMunity · v1.0 · 갤러리 화면 시안
+          </div>
+          <h1>A+ — 합친 방향 / 비교용 A·B·C 원본</h1>
+          <p>
+            방향: <strong style={{color: 'var(--accent-bright)'}}>A 베이스</strong> + C의 사이드바 접기 + 큐레이션 hero 섹션 + B처럼 강한 헤드라인.<br />
+            A+ 시안의 사이드바 좌상단 토글로 접기/펴기 인터랙션을 확인하실 수 있습니다.
+          </p>
+        </div>
+      );
+    }
+
+    function ArtboardA() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><VariantA /></div>;
+    }
+    function ArtboardB() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><VariantB /></div>;
+    }
+    function ArtboardC() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><VariantC /></div>;
+    }
+    function ArtboardAPlus() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><VariantAPlus /></div>;
+    }
+    function ArtboardD1() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><DetailD1 /></div>;
+    }
+    function ArtboardD2() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><DetailD2 /></div>;
+    }
+    function ArtboardUpload() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><UploadModal /></div>;
+    }
+    function ArtboardUploadEmpty() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return <div className="ab-frame"><UploadModalEmpty /></div>;
+    }
+    function ArtboardMobileGallery() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return (
+        <div className="ab-frame" style={{ background: '#0A0A0B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <IOSDevice dark={true}><MobileGallery /></IOSDevice>
+        </div>
+      );
+    }
+    function ArtboardMobileDetail() {
+      useEffect(() => { window.lucide?.createIcons(); }, []);
+      return (
+        <div className="ab-frame" style={{ background: '#0A0A0B', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <IOSDevice dark={true}><MobileDetail /></IOSDevice>
+        </div>
+      );
+    }
+
+    function App() {
+      useEffect(() => {
+        const id = setInterval(() => window.lucide?.createIcons(), 600);
+        return () => clearInterval(id);
+      }, []);
+      return (
+        <DesignCanvas storageKey="nyang-gallery-v1" background="#0A0A0B">
+          <PageHead />
+          <DCSection
+            id="gallery-final"
+            title="이미지 갤러리 — A+ (확정 방향)"
+            subtitle="A 베이스 + 사이드바 접기/펴기 + 오늘의 큐레이션 + 강한 헤드라인"
+          >
+            <DCArtboard id="aplus" label="A+ · Final direction" width={1280} height={960}>
+              <ArtboardAPlus />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="detail"
+            title="이미지 상세 페이지 — 확정 (D2)"
+            subtitle="풀스크린 분할 페이지"
+          >
+            <DCArtboard id="d2" label="D2 · 풀스크린 분할 페이지" width={1280} height={900}>
+              <ArtboardD2 />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="upload"
+            title="업로드 모달"
+            subtitle="빈 상태 → 사진 올린 상태 · 90일 카운트다운 안내 포함"
+          >
+            <DCArtboard id="upload-empty" label="U1 · 빈 상태 (드롭 존)" width={1280} height={900}>
+              <ArtboardUploadEmpty />
+            </DCArtboard>
+            <DCArtboard id="upload-filled" label="U2 · 사진 올린 상태 (메타 입력)" width={1280} height={900}>
+              <ArtboardUpload />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="mobile"
+            title="모바일 — 갤러리 + 상세"
+            subtitle="iPhone 15 Pro 기준 · 하단 탭바 · 이미지 + 시트"
+          >
+            <DCArtboard id="m1" label="M1 · 모바일 갤러리" width={480} height={940}>
+              <ArtboardMobileGallery />
+            </DCArtboard>
+            <DCArtboard id="m2" label="M2 · 모바일 상세" width={480} height={940}>
+              <ArtboardMobileDetail />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="gallery-original"
+            title="원본 시안 — 비교용"
+            subtitle="처음 보여드린 세 가지 톤 + D1 (명안시 제거 가능)"
+          >
+            <DCArtboard id="a" label="A · Editorial Masonry" width={1280} height={900}>
+              <ArtboardA />
+            </DCArtboard>
+            <DCArtboard id="b" label="B · Quiet Curator" width={1280} height={900}>
+              <ArtboardB />
+            </DCArtboard>
+            <DCArtboard id="c" label="C · Ambient Mosaic" width={1280} height={900}>
+              <ArtboardC />
+            </DCArtboard>
+            <DCArtboard id="d1" label="D1 · 라이트박스 모달" width={1280} height={900}>
+              <ArtboardD1 />
+            </DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

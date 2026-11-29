@@ -1,0 +1,144 @@
+/* D1 — Lightbox modal styles */
+
+.d1-root {
+  position: absolute; inset: 0;
+  background: rgba(10,10,11,0.92);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-kr);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* Blurred gallery behind */
+.d1-backdrop {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  filter: blur(28px) brightness(0.35) saturate(1.1);
+  opacity: 0.45;
+  z-index: 0;
+}
+.d1-backdrop-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  padding: 8px;
+  height: 100%;
+}
+.d1-backdrop-grid img {
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Top-right close button (floating) */
+.d1-close {
+  position: absolute; top: 20px; right: 24px;
+  z-index: 10;
+  all: unset; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px;
+  font: 500 13px var(--font-kr); color: var(--text-primary);
+  background: rgba(22,22,26,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-2);
+  transition: all 140ms var(--ease-out);
+}
+.d1-close:hover { background: var(--bg-elevated); }
+.d1-close svg { width: 14px; height: 14px; }
+
+/* Side nav arrows */
+.d1-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  z-index: 10;
+  all: unset; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(22,22,26,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  transition: all 140ms var(--ease-out);
+}
+.d1-nav:hover { background: var(--bg-elevated); border-color: var(--border-strong); }
+.d1-nav--prev { left: 20px; }
+.d1-nav--next { right: 20px; }
+
+/* Modal */
+.d1-modal {
+  position: relative; z-index: 5;
+  width: calc(100% - 120px); max-width: 1140px;
+  height: calc(100% - 60px); max-height: 840px;
+  display: grid; grid-template-columns: 1.6fr 1fr;
+  border-radius: var(--r-4);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px var(--border-subtle);
+}
+
+/* Image side */
+.d1-image {
+  position: relative;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.d1-image img {
+  width: 100%; height: 100%; object-fit: contain;
+  display: block;
+}
+.d1-image-foot {
+  position: absolute; bottom: 14px; left: 16px;
+}
+.d1-counter {
+  font: 500 11px var(--font-en); color: rgba(244,244,245,0.7);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(10,10,11,0.6);
+  backdrop-filter: blur(8px);
+  letter-spacing: 0.04em;
+}
+
+/* Right info panel */
+.d1-panel {
+  background: var(--bg-surface);
+  overflow-y: auto;
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.d1-panel-head { padding: 18px 24px 12px; border-bottom: 1px solid var(--border-subtle); }
+.d1-panel-section { padding: 16px 24px; }
+.d1-panel-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 0 24px;
+}
+
+.d1-breed-chip {
+  background: var(--accent-subtle);
+  color: var(--accent-bright);
+  border-color: rgba(122,122,154,0.4);
+  margin-bottom: 12px;
+}
+
+.d1-title {
+  font: 700 26px var(--font-kr); letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+.d1-meta {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font: 500 12.5px var(--font-en);
+  color: var(--text-secondary);
+}
+.d1-meta-item {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.d1-meta-item svg { width: 13px; height: 13px; }
+.d1-meta-dot { color: var(--text-tertiary); }
+.d1-meta-time { color: var(--text-tertiary); font-family: var(--font-kr); }
+.d1-caption {
+  font: 400 14px var(--font-kr); line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 14px 0 0;
+}
